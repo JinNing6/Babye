@@ -284,7 +284,12 @@ class Brainstem:
                 "thought": self.current_thought,
                 "action": self.current_action,
                 "x": self.x,
-                "y": self.y
+                "y": self.y,
+                "hunger": self.hunger,
+                "curiosity": self.curiosity,
+                "fear": self.fear,
+                "fatigue": self.fatigue,
+                "boredom": self.boredom
             }
             with open(status_path, "w", encoding="utf-8") as f:
                 json.dump(data, f)

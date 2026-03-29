@@ -1,4 +1,90 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { soundEngine } from './SoundEngine';
+
+function Organism({ org, isEgg }) {
+  const lastThoughtRef = useRef('');
+
+  // Neural Sound Synthesis
+  useEffect(() => {
+    if (org.thought && org.thought !== lastThoughtRef.current) {
+      soundEngine.speak(org.thought);
+      lastThoughtRef.current = org.thought;
+    }
+  }, [org.thought]);
+
+  const xPos = org.x !== undefined ? org.x : 50;
+  const yPos = org.y !== undefined ? org.y : 50;
+
+  // Emotion Mapping
+  // Fear: Shivers
+  // Hunger: Turns yellow/orange
+  // Boredom: Breathes slower or glows dim
+  const isScared = org.fear > 0.5;
+  const isBored = org.boredom > 0.7;
+  
+  // Calculate Color (Green -> Yellow -> Red based on energy/hunger)
+  let blobColor = '#00ffcc'; // Healthy
+  if (org.energy < 30) blobColor = '#ff3366'; // Danger
+  else if (org.hunger > 0.6) blobColor = '#ffcc00'; // Hungry
+
+  return (
+    <div 
+      className={`organism-entity ${org.state}-mode ${isScared ? 'shiver' : ''}`}
+      style={{ top: `${yPos}%`, left: `${xPos}%` }}
+    >
+      <div className="dialogue-wrapper" style={{ opacity: (!isEgg && (org.thought || org.action)) ? 1 : 0 }}>
+        <div className="dialogue-box">
+          {org.thought && <div className="thought-content">"{org.thought}"</div>}
+          {org.action && (
+            <div className="action-content">
+              <span className="sync-dot"></span> {org.action}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="avatar-blob">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          {/* Blob Body */}
+          <path 
+            className="blob-body"
+            d="M25,50 Q25,25 50,25 Q75,25 75,50 Q75,75 50,75 Q25,75 25,50"
+            style={{ '--blob-color': blobColor, '--glow-color': blobColor + '66' }}
+          />
+          {/* Eyes */}
+          {!isEgg && (
+            <g className="blob-eyes">
+              <circle className="blob-eye-white" cx="40" cy="45" r="5" />
+              <circle className="blob-eye-inner" cx="40" cy="45" r="2.5" />
+              <circle className="blob-eye-white" cx="60" cy="45" r="5" />
+              <circle className="blob-eye-inner" cx="60" cy="45" r="2.5" />
+            </g>
+          )}
+          {/* Mouth / Mood */}
+          {!isEgg && isScared && (
+             <path d="M45,60 Q50,55 55,60" fill="none" stroke="white" strokeWidth="2" />
+          )}
+        </svg>
+      </div>
+      
+      <div className="details-panel">
+        <div className="org-id">#{org.agent_id}</div>
+        <div className="status-badge">
+          <span className={`state-dot state-${org.state}`}></span>
+          {org.state}
+        </div>
+        <div className="stats-row">
+          <span>能量</span>
+          <span className="stat-value">{org.energy.toFixed(1)}%</span>
+        </div>
+        <div className="stats-row">
+          <span>心理</span>
+          <span className="stat-value">恐惧:{Math.floor(org.fear*100)}%</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [population, setPopulation] = useState([]);
@@ -121,6 +207,9 @@ function App() {
           <button className="god-btn" onClick={() => triggerWeather('clear')}>
             ☀️ 晴空万里
           </button>
+          <button className="god-btn" onClick={() => { soundEngine.init(); soundEngine.chirp(); }} style={{ background: 'var(--pink)', color: 'white' }}>
+            🔊 唤醒上帝之耳
+          </button>
         </div>
       </div>
 
@@ -178,66 +267,9 @@ function App() {
         {population.length === 0 ? (
           <div className="empty-state">No lifeforms detected in the incubator. Please start the genesis daemon.</div>
         ) : (
-          population.map(org => {
-            const isEgg = org.state === "egg";
-            const xPos = org.x !== undefined ? org.x : 50;
-            const yPos = org.y !== undefined ? org.y : 50;
-
-            return (
-              <div 
-                key={org.agent_id} 
-                className={`organism-entity ${isEgg ? 'egg-mode' : 'awake-mode'}`}
-                style={{ top: `${yPos}%`, left: `${xPos}%` }}
-              >
-                
-                {/* Dialogue Box showing live thought and action */}
-                <div className="dialogue-wrapper" style={{ opacity: (!isEgg && (org.thought || org.action)) ? 1 : 0 }}>
-                  <div className="dialogue-box">
-                    {org.thought && (
-                      <div className="thought-content">"{org.thought}"</div>
-                    )}
-                    {org.action && (
-                      <div className="action-content">
-                        <span className="sync-dot"></span> {org.action}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* The Little Person / Avatar Entity */}
-                <div className="avatar-container">
-                  <div className="energy-ring"></div>
-                  <div className="energy-ring-inner"></div>
-                  <div className="neural-core"></div>
-                  <div className="platform"></div>
-                </div>
-                
-                {/* Organism Details Panel */}
-                <div className="details-panel">
-                  <div className="org-id">#{org.agent_id}</div>
-                  
-                  <div className="status-badge">
-                    <span className={`state-dot state-${org.state}`}></span>
-                    {org.state}
-                  </div>
-                  
-                  <div className="stats-row">
-                    <span>Energy</span>
-                    <span className="stat-value">{org.energy.toFixed(1)}%</span>
-                  </div>
-                  <div className="stats-row">
-                    <span>Age</span>
-                    <span className="stat-value">{Math.floor(org.age_seconds)}s</span>
-                  </div>
-                  <div className="stats-row">
-                    <span>Thoughts</span>
-                    <span className="stat-value">{org.thought_count}</span>
-                  </div>
-                </div>
-
-              </div>
-            );
-          })
+          population.map(org => (
+            <Organism key={org.agent_id} org={org} isEgg={org.state === 'egg'} />
+          ))
         )}
       </div>
     </div>
