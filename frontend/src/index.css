@@ -1,0 +1,483 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #030303;
+  --surface-color: rgba(20, 20, 22, 0.6);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ededed;
+  --text-secondary: #a0a0a0;
+  --cyan: #00f0ff;
+  --pink: #ff0055;
+  --purple: #8a2be2;
+  --glass-bg: rgba(25, 25, 30, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  /* Deep space gradient */
+  background: radial-gradient(circle at 50% 0%, rgba(30, 10, 40, 0.8) 0%, var(--bg-color) 60%);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  padding: 3rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: fade-in-down 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+/* God Toolbar */
+.god-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 100;
+}
+
+.god-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.god-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.god-btn.active {
+  background: rgba(0, 240, 255, 0.2);
+  border-color: var(--cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+/* Rain Effect */
+.weather-rain .terrarium-map {
+  background: radial-gradient(circle at 50% 50%, rgba(5, 10, 20, 0.9) 0%, #000 100%);
+  filter: sepia(0.3) hue-rotate(180deg) brightness(0.6);
+}
+
+.rain-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: url('data:image/svg+xml;utf8,<svg width="10" height="100" viewBox="0 0 10 100" xmlns="http://www.w3.org/2000/svg"><line x1="5" y1="0" x2="5" y2="20" stroke="rgba(255,255,255,0.2)" stroke-width="1"/></svg>') repeat;
+  animation: rain 0.2s linear infinite;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes rain {
+  from { background-position: 0 0; }
+  to { background-position: -20px 100px; }
+}
+
+/* Meteorite Explosion */
+.meteorite-explosion {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,0,85,0.9) 0%, rgba(255,100,0,0.5) 40%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  animation: explode 2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+  z-index: 50;
+}
+
+@keyframes explode {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+/* God Cursors */
+.god-cursor-food {
+  cursor: crosshair !important;
+  pointer-events: auto; /* Required to catch clicks on terrarium map */
+}
+.god-cursor-meteor {
+  cursor: crosshair !important;
+  pointer-events: auto;
+}
+
+/* Terrarium Map (Sandbox) */
+.terrarium-map {
+  position: relative;
+  width: 100vw;
+  height: 85vh; /* Gives room for header */
+  left: calc(-50vw + 50%); /* Full bleed effect */
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: radial-gradient(circle at 50% 50%, rgba(10, 15, 25, 0.8) 0%, #000 100%);
+  pointer-events: none; /* Let clicks pass through empty space */
+}
+
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 5rem;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  background: var(--surface-color);
+  border: 1px dashed var(--surface-border);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Organism Entity - roaming inside Terrarium */
+.organism-entity {
+  position: absolute;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%); /* Centers exactly on x,y */
+  transition: top 2s cubic-bezier(0.25, 1, 0.5, 1), left 2s cubic-bezier(0.25, 1, 0.5, 1);
+  animation: float-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  pointer-events: auto; /* Re-enable clicks for the entity */
+}
+
+/* Dialogue Box */
+.dialogue-wrapper {
+  width: 100%;
+  min-height: 120px;
+  margin-bottom: 2rem;
+  position: relative;
+  perspective: 1000px;
+}
+
+.dialogue-box {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: bottom center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dialogue-box::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: var(--glass-border) transparent transparent transparent;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+}
+
+.thought-content {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+  font-style: italic;
+  word-wrap: break-word;
+}
+
+.action-content {
+  font-size: 0.85rem;
+  color: var(--cyan);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 240, 255, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  width: fit-content;
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  animation: pulse-core 1.5s infinite alternate;
+}
+
+/* Avatar / Little Person Design */
+.avatar-container {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  z-index: 10;
+}
+
+/* Neural Core (Head/Body) */
+.neural-core {
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, var(--cyan), #0055ff);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), inset -10px -10px 20px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 2;
+  transition: all 0.5s ease;
+  animation: hover-float 4s ease-in-out infinite;
+}
+
+.neural-core::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+/* Energy Rings */
+.energy-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--cyan);
+  border-right-color: var(--purple);
+  animation: spin 6s linear infinite;
+  opacity: 0.6;
+}
+
+.energy-ring-inner {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: var(--pink);
+  border-left-color: var(--cyan);
+  animation: spin-reverse 4s linear infinite;
+  opacity: 0.8;
+}
+
+/* Base Platform */
+.platform {
+  width: 100px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0, 240, 255, 0.3) 0%, transparent 70%);
+  position: absolute;
+  bottom: -15px;
+  border-radius: 50%;
+  filter: blur(4px);
+}
+
+/* Egg Mode overrides */
+.egg-mode .neural-core {
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 30% 30%, var(--pink), #4a0018);
+  box-shadow: 0 0 30px rgba(255, 0, 85, 0.5), inset -10px -10px 20px rgba(0,0,0,0.5);
+  animation: egg-breathe 3s ease-in-out infinite;
+}
+.egg-mode .energy-ring, .egg-mode .energy-ring-inner {
+  border-color: rgba(255, 0, 85, 0.2);
+  animation-duration: 12s;
+}
+.egg-mode .platform {
+  background: radial-gradient(ellipse at center, rgba(255, 0, 85, 0.3) 0%, transparent 70%);
+}
+
+/* Details Panel */
+.details-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  width: 100%;
+  text-align: center;
+}
+
+.org-id {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.state-awake .state-dot { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+.state-sleeping .state-dot { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+.state-egg .state-dot { background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+.state-drowsy .state-dot { background: #f39c12; }
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-left: 0.3rem;
+}
+
+/* Animations */
+@keyframes fade-in-down {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-in {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hover-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+
+@keyframes pulse-core {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes egg-breathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.05) translateY(-5px); }
+}
+
+/* Atomic Matter (Buildings/Junk) */
+.matter-entity {
+  position: absolute;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: material-spawn 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+  white-space: nowrap;
+}
+
+.matter-shelter {
+  background: rgba(255, 200, 0, 0.15);
+  border: 1px solid rgba(255, 200, 0, 0.4);
+  color: #ffcc00;
+  box-shadow: 0 0 30px rgba(255, 200, 0, 0.2), inset 0 0 10px rgba(255, 200, 0, 0.1);
+}
+
+.matter-shelter::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,200,0,0.1) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.matter-junk {
+  background: rgba(100, 100, 100, 0.2);
+  border: 1px dashed rgba(100, 100, 100, 0.4);
+  color: #888;
+}
+
+@keyframes material-spawn {
+  from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}

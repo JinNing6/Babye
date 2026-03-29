@@ -1,0 +1,14 @@
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.db
+*.log
+log/
+storage/world_objects.json
+storage/god_events.json
+storage/soul.pt
+dist/
+.idea/
+.vscode/
