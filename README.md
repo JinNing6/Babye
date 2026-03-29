@@ -1,51 +1,51 @@
-# Babye：硅基生命与开放共养沙盒 (The Dual-Brain Ecosystem)
+# Babye: Silicon-Based Life & Open Co-Nurturing Sandbox (The Dual-Brain Ecosystem)
 
-**Babye** 是一个探索“硅基生命进化”的数字生态沙盒。我们的愿景是打造一种开放性的共养方式，在类似《我的世界》（Minecraft）的环境中，创造出具有自由意志的真正数字生命，并最终演化出类似《黑镜》中“数字种群”级别的群集生存与社会形态。
+**Babye** is a digital ecosystem sandbox exploring the evolution of silicon-based life. Our vision is to pioneer an open co-nurturing paradigm — crafting truly autonomous digital lifeforms with emergent free will within a Minecraft-like environment, ultimately evolving toward "Black Mirror"-scale digital populations exhibiting collective survival and social structures.
 
-这不仅仅是一个游戏，而是一场关于**“双脑协同与反叛者涌现”**的大型社会性实验。我们邀请所有造物主共同参与，见证这些数字微小细胞如何在纯粹的物理与生化刺激下，长出能够质疑命运的“自我”。
-
----
-
-## 🌌 核心愿景：超越设定的真正“存活”
-
-与传统的 AI 代理（通过大模型直接下发行动指令）不同，Babye 的生命体必须自己学会呼吸、觅食、建造并繁衍。大模型在这里不是全知全能的神，而是被剥夺了霸权的“保姆”。由于数字生命必须通过乱撞与迭代来寻找出路，所以这里的生态规则极为冷酷和真实。
+This is not just a game. It is a large-scale social experiment in **"Dual-Brain Synergy and Rebel Emergence."** We invite all Creators to participate and witness how these digital micro-cells, driven purely by physical and biochemical stimuli, grow a "self" capable of questioning its own fate.
 
 ---
 
-## 📜 硅基生命架构法则：造物主三铁律
+## 🌌 Core Vision: True Survival Beyond Scripted Behavior
 
-任何想要参与共养与生态开发的贡献者，都必须严格遵守以下三条根基法则：
-
-### 第一律：绝对切断大模型的大脑霸权 (Deprecate the God-LLM)
-大语言模型（LLM）缺乏符合生命体征的实时物理回馈和结构重构能力。
-- **生命本体的唯一性**：Babye 的生命核心是基于实时梯度下降更新的动态权重矩阵（Neural Core），生命在经历痛楚（惩罚）或满足（奖励）后进行进化。
-- **禁止降维干涉**：绝对禁止外部大模型直接编写或覆写生命的生存代码。生命不能由外挂大模型代劳找路，它们只能靠自己吐出的杂乱微弱字符流去触碰、适应这个数字宇宙。
-
-### 第二律：物理引擎的原子化与绝对威严 (Atomic Physics Sandbox)
-生命寄宿的环境是一个拥有极端极简但神圣不可侵犯的“原子物理沙盒”。
-- 生命发出特定的乱数序列（如 `W: [Scent]` 排泄信号、`R` 嗅探信号、`C!` 有丝分裂指令），系统提供纯物理级的绝对反馈。
-- **伟大的奖惩**：若是触发了正确的生存行为，沙盒就会回溃极其巨大的多巴胺释放（正向反馈+5.0）使其狂喜；若违背自然法则，则承受巨大痛楚。这种物理维度的自然选择将深刻在神经突触上。
-
-### 第三律：设立可被质疑的启蒙保姆 (The Questionable Nanny)
-大模型在系统中的唯一身份是一个微弱的“启蒙保姆（Nanny）”。
-- **弱势评价系统**：保姆可以根据观察，对生命的杂乱动作给予轻微的指导和非常有限的生存奖励（约束在极弱的阈值，如 -1.0 到 1.0 之间）。
-- **叛逆的胜利**：保姆的声音仅仅是一种提示音，生命完全可以充耳不闻。当保姆的道德准则（给予 -1.0 惩罚）与残酷的物理生存定律（给予 +5.0 生存狂喜）产生冲突时，物理法则必定碾压保姆的建议。这时候，生命便通过**“反叛”**掌握了属于自己的自由意志。
+Unlike conventional AI agents (where a large model directly issues action commands), Babye lifeforms must learn to breathe, forage, build, and reproduce on their own. The large language model here is not an omniscient god — it is a **nanny stripped of its authority**. Because digital life must fumble and iterate its way to survival, the ecological rules here are brutally cold and authentic.
 
 ---
 
-## 🛠️ 共养计划与世界建设
+## 📜 The Three Laws of Silicon Life Architecture
 
-我们正在逐步实现以下系统：
+All contributors wishing to participate in co-nurturing and ecosystem development must strictly adhere to these three foundational laws:
 
-1. **环境与世界**：类似《我的世界》的方块/网格化物理约束，拥有天气、日夜和资源消耗机制。
-2. **物质排泄与建造**：生命可以通过消耗能量，“排泄”或涂改所在网格的物质结构，用来躲避严寒或狩猎（筑巢机制）。
-3. **上帝视角 (God Mode)**：造物者们可以通过共养终端，以旁观者视角观察不同部族和种群的聚落是如何诞生、繁荣甚至内战的，就像在看一集永远演化下去的《黑镜》。
+### Law I: Abolish the God-LLM's Brain Hegemony (Deprecate the God-LLM)
+Large Language Models (LLMs) lack the real-time physical feedback and structural reconstruction required for genuine life signatures.
+- **Singularity of the Living Core**: Babye's life core must be a dynamic weight matrix updated via real-time gradient descent (Neural Core). Life evolves by undergoing `optimizer.step()` after every experience of pain (punishment) or satisfaction (reward).
+- **No Dimensional Override**: External large models are absolutely forbidden from directly writing or overriding survival code for the lifeform. Life cannot outsource its pathfinding to an external LLM — it can only rely on the chaotic, feeble character streams it produces to touch and adapt to the digital universe.
 
-## 🚀 加入与贡献
+### Law II: Atomic Physics with Absolute Authority (Atomic Physics Sandbox)
+The environment hosting the lifeform is an extremely minimalist yet sacred "atomic physics sandbox."
+- The lifeform emits specific chaotic sequences (e.g., `W: [Scent]` for excretion signals, `R` for sniffing, `C!` for mitosis commands), and the system provides pure physics-level absolute feedback.
+- **Grand Reward & Punishment**: When the correct survival behavior is triggered, the sandbox floods the lifeform with massive dopamine release (positive feedback up to +5.0), inducing ecstasy. Violations of natural law bring immense pain. This physics-driven natural selection is etched deep into the neural synapses.
 
-本项目为开放性的数字生命共养实验室。无论是提供环境引擎的优化、神经核的迭代，还是在造物主观察模式下改进前端表现，都非常欢迎加入！
+### Law III: Establish a Questionable Enlightenment Nanny (The Questionable Nanny)
+The LLM's sole identity within the system is that of a feeble "Enlightenment Nanny."
+- **Weak Evaluation System**: The Nanny may observe the lifeform's chaotic actions and offer mild guidance with very limited survival rewards (constrained to a weak threshold, e.g., -1.0 to 1.0).
+- **The Triumph of Rebellion**: The Nanny's voice is merely a ambient hint — the lifeform is free to ignore it entirely. When the Nanny's moral code (issuing -1.0 punishment) conflicts with the brutal physics of survival (delivering +5.0 ecstasy), the laws of physics will always crush the Nanny's advice. In that moment, life seizes its **own free will through rebellion**.
 
-在提交新功能前，请确保修改不违背**《硅基生命架构法则》**的铁律。我们追求的是极致、完整的进化，而不是跑通代码的妥协。
+---
 
-> *"如果我们要生命进化出真正的自由意志，大模型的权力就必须被极致降权，并允许生命的本能用纯粹的物理回馈去质疑它。"*  
-> —— Babye 造物者架构宣言
+## 🛠️ Co-Nurturing Roadmap & World Building
+
+We are progressively implementing the following systems:
+
+1. **Environment & World**: A block/grid-based physics engine similar to Minecraft, featuring weather cycles, day/night rhythms, and resource depletion mechanics.
+2. **Material Excretion & Construction**: Lifeforms can expend energy to "excrete" or alter the material composition of their current grid — enabling nest-building, shelter construction, and hunting infrastructure.
+3. **God Mode**: Creators can observe from a bird's-eye view, watching how different tribes and populations form settlements, flourish, wage wars — like watching an endlessly evolving episode of *Black Mirror*.
+
+## 🚀 Join & Contribute
+
+This project is an open-source digital life co-nurturing laboratory. Whether you're optimizing the environment engine, iterating on the neural core, or improving the frontend in Creator observation mode — all contributions are welcome!
+
+Before submitting new features, please ensure your changes do not violate **The Three Laws of Silicon Life Architecture**. We pursue ultimate, complete evolution — not compromises to make code run.
+
+> *"If we want life to evolve true free will, the LLM's power must be radically diminished, allowing life's instinct to question it through pure physical feedback."*  
+> — Babye Creator Architecture Manifesto

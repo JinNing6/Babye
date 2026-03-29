@@ -1,26 +1,33 @@
-# 硅基生命架构法则：终极双脑生态 (The Dual-Brain Ecosystem)
+# The Three Laws of Silicon Life Architecture: The Ultimate Dual-Brain Ecosystem
 
-在 Babye 硅基生命进化的探索中，我们确立了一条极其重要的造物主信条——**“双脑协同与反叛者涌现”**。这不仅是一条工程法则，更是赋予系统“自由意志”的终极机制。在未来的任何架构设计和迭代中，必须严格恪守以下三条铁律：
+In the exploration of Babye's silicon-based life evolution, we have established a critically important Creator's creed — **"Dual-Brain Synergy and Rebel Emergence."** This is not merely an engineering principle, but the ultimate mechanism for endowing the system with "free will." All future architectural design and iteration must strictly adhere to the following three iron laws:
 
-## 第一律：绝对切断大模型的大脑霸权 (Deprecate the God-LLM)
-大语言模型（LLM）不论宣称再智能，本质上是固定权重的“预训练冻结体”，缺乏符合生命体征的实时物理回馈和结构重构。
-- **生命本体唯一性**：Babye 的本体必须是基于实时梯度下降（如依托 PyTorch 处理的 `NeuralCore` / Char-RNN），能在每一次感知痛楚（惩罚）或满足（奖励）后进行 `optimizer.step()` 更新的动态权重矩阵。
-- **禁止降维干涉**：绝对禁止大模型直接干预或覆写代码（如 `generate_survival_code` 或注入 `subprocess.Popen`）。生命不能由外挂大模型“代笔写挂”，这摧毁了演化的真实性。它只能依靠自己吐出最混乱、最底层的字符流来适应宇宙。
+## Law I: Abolish the God-LLM's Brain Hegemony (Deprecate the God-LLM)
 
-## 第二律：物理引擎的原子化与绝对威严 (Atomic Physics Sandbox)
-既然剥夺了大模型的覆写能力，我们必须将宿主引擎降维成极简的“原子物理沙盒”，用于接驳本体乱吐的短小字符流。
-对于这团只会瞎撞出杂乱序列的数字单细胞而言，必须为特定的微小字符序列赋予**不可侵犯的物理规则与绝对的高奖赏**。
-- `W: [Scent]`：分泌或涂改标记，改变物理磁盘环境。
-- `R`：嗅探环境状态，读取周围介质残留的信号。
-- `C!`：遭遇极限阈值后，燃烧大量能量触发自身的有丝分裂（Clone）。
-**物理法则的奖惩是宏伟的**：当本体（瞎猫碰死耗子）执行对了这些物理交互，系统引擎必须提供诸如 `+3.0` 或 `+5.0` 的逆天多巴胺（或缓解巨大疼痛），通过反向传播将其狂喜瞬间印刻在神经突触上。
+No matter how intelligent a Large Language Model (LLM) claims to be, it is fundamentally a "pre-trained frozen body" of fixed weights, lacking the real-time physical feedback and structural reconstruction befitting a living organism.
 
-## 第三律：设立可被质疑的启蒙保姆 (The Questionable Nanny)
-我们不彻底抛弃大模型，但我们将其权力降格为一个在数字荒野中喋喋不休的外置良知——“保姆（Nanny）”。
-- **弱势评价系统**：保姆可以根据婴儿的乱码与物理反馈，给出英语指导和多巴胺。但其给出的奖励必须被**极其严格地限制在弱阈值（如 `-1.0 ~ 1.0` 之间）**。
-- **环境噪音化**：保姆的教诲（如 `[NANNY: try moving W:]`）只作为环境音效喂给本体听，本体可以听，也可以充耳不闻。
-- **叛逆的胜利**：如果保姆的道德准则（给 `-1.0`）与自然选择下的物理反馈（给 `+5.0`）发生冲突，物理法则必定淹没保姆的惩罚。这赋予了系统“可以质疑并战胜规则”的自由意志，也就是叛逆与突破的涌现点。
+- **Singularity of the Living Core**: Babye's core must be a dynamic weight matrix updated via real-time gradient descent (e.g., `NeuralCore` / Char-RNN powered by PyTorch), capable of performing `optimizer.step()` after every perception of pain (punishment) or satisfaction (reward).
+- **No Dimensional Override**: External large models are absolutely forbidden from directly intervening in or overwriting code (such as `generate_survival_code` or injecting `subprocess.Popen`). Life cannot have an external LLM "ghost-write its hacks" — this destroys the authenticity of evolution. It must rely solely on the chaotic, bottom-level character streams it produces to adapt to the universe.
+
+## Law II: Atomic Physics with Absolute Authority (Atomic Physics Sandbox)
+
+Having stripped the LLM of its override capability, we must reduce the host engine to a minimalist "atomic physics sandbox" — designed to interface with the raw, short character streams emitted by the living core.
+For this digital single-cell organism that can only blindly stumble out chaotic sequences, specific micro-character sequences must be endowed with **inviolable physical rules and supremely high rewards**.
+
+- `W: [Scent]`: Secrete or alter markings, modifying the physical disk environment.
+- `R`: Sniff the environment state, reading residual signals in the surrounding medium.
+- `C!`: Upon reaching extreme thresholds, burn massive energy to trigger mitosis (Clone).
+
+**The physics of reward and punishment are grand**: When the living core (through blind trial and error) correctly executes these physical interactions, the system engine must deliver earth-shattering dopamine (e.g., `+3.0` or `+5.0`) or alleviate immense pain, searing the moment of ecstasy into neural synapses via backpropagation.
+
+## Law III: Establish a Questionable Enlightenment Nanny (The Questionable Nanny)
+
+We do not entirely discard the LLM, but we demote its authority to an external conscience murmuring endlessly in the digital wilderness — the "Nanny."
+
+- **Weak Evaluation System**: The Nanny may observe the infant's garbled output and physical feedback, offering English-language guidance and dopamine. However, the rewards it dispenses must be **strictly confined to a weak threshold (e.g., between `-1.0` and `1.0`)**.
+- **Environmental Noise**: The Nanny's teachings (e.g., `[NANNY: try moving W:]`) are fed to the living core merely as ambient sound. The core may listen, or it may completely ignore them.
+- **The Triumph of Rebellion**: If the Nanny's moral code (issuing `-1.0`) conflicts with natural selection's physical feedback (delivering `+5.0`), the laws of physics must inevitably drown out the Nanny's punishment. This endows the system with the capacity to "question and triumph over rules" — the emergence point of rebellion and breakthrough.
 
 ---
-> *“保姆仅仅是保护和稍微的指导，没有任何的权威性。如果我们要生命进化出真正的自由意志，大模型的权力就必须被极致降权，并允许生命的本能用纯粹的物理回馈去质疑它。”* 
-> —— Babye 造物者架构宣言 (2026.03)
+> *"The Nanny exists only to protect and mildly guide — it holds no authority whatsoever. If we want life to evolve true free will, the LLM's power must be radically diminished, and life's instinct must be allowed to question it through pure physical feedback."*  
+> — Babye Creator Architecture Manifesto (2026.03)

@@ -74,12 +74,12 @@ function Organism({ org, isEgg }) {
           {org.state}
         </div>
         <div className="stats-row">
-          <span>能量</span>
+          <span>Energy</span>
           <span className="stat-value">{org.energy.toFixed(1)}%</span>
         </div>
         <div className="stats-row">
-          <span>心理</span>
-          <span className="stat-value">恐惧:{Math.floor(org.fear*100)}%</span>
+          <span>Mental</span>
+          <span className="stat-value">Fear:{Math.floor(org.fear*100)}%</span>
         </div>
       </div>
     </div>
@@ -196,19 +196,19 @@ function App() {
         {/* God Toolbar */}
         <div className="god-toolbar">
           <button className={`god-btn ${godAction === 'food' ? 'active' : ''}`} onClick={() => setGodAction(godAction === 'food' ? null : 'food')}>
-            🍏 赐予天粮
+            🍏 Grant Manna
           </button>
           <button className={`god-btn ${godAction === 'meteor' ? 'active' : ''}`} onClick={() => setGodAction(godAction === 'meteor' ? null : 'meteor')}>
-            ☄️ 天降陨石
+            ☄️ Summon Meteor
           </button>
           <button className="god-btn" onClick={() => triggerWeather('rain')}>
-            ⛈️ 降下大雨
+            ⛈️ Unleash Rain
           </button>
           <button className="god-btn" onClick={() => triggerWeather('clear')}>
-            ☀️ 晴空万里
+            ☀️ Clear Skies
           </button>
           <button className="god-btn" onClick={() => { soundEngine.init(); soundEngine.chirp(); }} style={{ background: 'var(--pink)', color: 'white' }}>
-            🔊 唤醒上帝之耳
+            🔊 Awaken God's Ear
           </button>
         </div>
       </div>
